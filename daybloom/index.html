@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><title>Cove + Daybloom</title>
+<meta name="theme-color" content="#f8f8fe"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/cove-daybloom/manifest.webmanifest"><link rel="icon" href="/cove-daybloom/icon-192.png"><link rel="apple-touch-icon" href="/cove-daybloom/icon-180.png">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:calc(26px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 85% 0%,#cdece9,transparent 56%),radial-gradient(ellipse at 4% 95%,#e3dafa,transparent 57%),#f8f8fe;color:#222643;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,465px);min-width:0}header{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.02em;justify-content:center;margin-bottom:20px}header img{width:38px;border-radius:13px;box-shadow:0 4px 10px #55359912}
+section{padding:clamp(20px,5vw,34px);border:1px solid white;border-radius:28px;box-shadow:0 22px 70px -36px #29226355,0 2px 6px #72569908;background:#fffffff0}
+h1{font-size:clamp(1.6rem,5vw,2rem);line-height:1.17;letter-spacing:-.045em;margin:6px 0 12px}p{margin:0 0 16px;color:#525972}label{display:block;font-size:.92rem;font-weight:640}
+input,button,a.btn{min-height:48px;padding:12px 14px;width:100%;font:inherit;border-radius:14px;border:1px solid #cdd2e1;background:#fff;color:#232846;display:block}
+input{margin:6px 0 15px;background:#fcfcff;font-size:1rem;font-weight:400}button,a.btn{display:flex;align-items:center;justify-content:center;font-weight:650;cursor:pointer;border:0;background:#593ac6;color:white;text-decoration:none;box-shadow:0 5px 16px #463dab22}
+button:hover,a.btn:hover{filter:brightness(.96)}a{color:#5133ac}details{margin-top:10px;color:#525972;font-size:.92rem}summary{cursor:pointer;min-height:44px;padding:12px 0;color:#422790;font-weight:600}small{display:block;color:#58627b;font-size:.88rem}footer{text-align:center;color:#535b78;font-size:.86rem;margin-top:20px}#message{margin:10px 0;color:#833860;font-size:.96rem}#message:empty{margin:0}button.secondary{border:1px solid #d9d4fa;color:#49339c;background:#f3f1ff;box-shadow:none;margin-bottom:12px}
+#choices a{display:flex;align-items:center;background:#e0f5f3;border-radius:18px;min-height:94px;margin:16px 0;padding:16px;gap:16px;text-decoration:none;color:#00555b}#choices a+a{background:#f0eafd;color:#50338d}#choices b{display:block;font-size:1.28rem;letter-spacing:-.02em}
+#choices svg{height:46px;width:46px;padding:8px;background:#ffffffb5;border-radius:15px;flex:none}#installInfo{padding:14px;border-radius:15px;background:#eff4fa;font-size:.94rem;margin-bottom:12px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #7760d8;outline-offset:2px}button:disabled{opacity:.65}
+#legacy{padding-top:14px;border-top:1px solid #e3e4ee;margin-top:20px}#legacy a,#back{font-weight:600;display:inline-block;padding:6px 0}#choices a{transition:transform .18s,box-shadow .18s}#choices a:after{content:"›";font-size:1.8rem;margin-left:auto}#choices a:hover{box-shadow:0 6px 18px #40366a12;transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){#choices a{transition:none}#choices a:hover{transform:none}}</style></head>
+<body><main>
+<header><img src="/cove-daybloom/icon-192.png" alt="">Cove + Daybloom</header>
+<section>
+<div id="loading">Opening your planners…</div>
+<div id="setup" hidden>
+<h1>Activate your planners</h1>
+<p>One purchase unlocks both planners on one installation. Activate once, then plan offline.</p>
+<div id="installInfo" hidden></div>
+<button type="button" id="install" class="secondary" hidden>Install on this device</button>
+<form>
+<label>Purchase email<input id="email" type="email" placeholder="Email used at checkout" required autocomplete="email" maxlength="254"></label>
+<label>Gumroad license key<input id="license" placeholder="Paste your key" required autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="64"></label>
+<button id="go">Activate both planners</button>
+</form>
+<details><summary>Where is my key?</summary>Copy your key from the Gumroad receipt or download page for this bundle. If you haven’t purchased it yet, <a href="https://dgahtori.gumroad.com/l/adhd-planner" rel="noreferrer">visit the Gumroad listing</a>.</details>
+<small>Use a regular browser or the installed app. Clearing its storage or changing devices can require a replacement activation. Keep your receipt and export backups regularly.</small>
+<details><summary>How activation works</summary>Your email and key are sent to the Manomaya activation service hosted on ChatGPT Sites to verify your Gumroad purchase. The activation service stores a hashed purchase reference, a fingerprint of a key generated for this installation and the activation date. Your plans stay on your device. A backup contains your plans only. Contact the seller through your receipt if you lose access.</details></div>
+<div id="choices" hidden>
+<h1>Choose your planner</h1><p>Both are unlocked. Use Switch planner in the menu to come back here.</p>
+<a href="/cove-daybloom/cove/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17q6-9 14 0t14 0M2 24q6-9 14 0t14 0"/><circle cx="19" cy="8" r="5"/></svg><span><b>Cove</b><small>Sea glass and soft light</small></span></a>
+<a href="/cove-daybloom/daybloom/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="7"/><path d="M16 1v5m0 20v5M1 16h5m20 0h5M5 5l4 4m14 14 4 4M5 27l4-4M23 9l4-4"/></svg><span><b>Daybloom</b><small>Lavender and illustrated landscapes</small></span></a>
+<small id="offline">Checking offline access…</small><small id="separate">Each planner has its own entries. Import existing JSON backups in the matching planner’s Settings.</small>
+</div>
+<div id="legacy" hidden><small>Already activated on the original site? <a href="https://manomaya-planners.brainypetunia.chatgpt.site/">Open original app</a></small></div><div id="message" role="alert"></div><a id="back" href="/cove-daybloom/" hidden>Return to the planner menu</a>
+</section><footer>Manomaya · Personal lifetime license</footer></main>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id), version='9d1ea1caeffd0fa716be'
+const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const embedded=/FBAN|FBAV|Instagram|Pinterest|; wv\)|FB_IAB|TikTok/.test(ua)
+function guide(s){$('installInfo').hidden=false;$('installInfo').textContent=s}
+if(!installed){
+ if(embedded){guide('Open this page in Safari or Chrome first. Use the browser menu and choose Open in browser.');document.querySelector('form').hidden=true}
+ else if(ios){guide('Install first. In Safari, tap Share, choose Add to Home Screen, enable Open as Web App if shown, then tap Add. Open the new icon to enter your key.');document.querySelector('form').hidden=true}
+ else if(/Android/.test(ua))guide('Install first using Chrome’s menu and Install app or Add to Home screen. Open the new icon before activating.')
+ else guide('For an app icon, install first from Chrome or Edge. On Mac, use Safari’s File menu and Add to Dock. Open the installed app to activate.')
+}
+let promptEvent
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('install').hidden=!!installed})
+$('install').onclick=async()=>{if(promptEvent){await promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;$('install').hidden=true}}
+addEventListener('appinstalled',()=>guide('Open the app from its new icon to activate.'))
+const ready='serviceWorker'in navigator?navigator.serviceWorker.register('/cove-daybloom/sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>true).catch(()=>false):Promise.resolve(false)
+ready.then(ok=>{$('offline').textContent=ok?'Ready for offline use.':'Offline setup unavailable. Reopen online in a regular browser.'})
+const path=location.pathname.split('/')[2],target=['cove','daybloom'].includes(path)?path:''
+const enc=new TextEncoder()
+let db
+const access=(k,v,add=false)=>new Promise((resolve,reject)=>{
+ const tx=db.transaction('storage',v===undefined?'readonly':'readwrite'),s=tx.objectStore('storage')
+ const req=v===undefined?s.get(k):add?s.add(v,k):s.put(v,k)
+ tx.oncomplete=()=>resolve(req.result);tx.onabort=()=>reject(tx.error)
+})
+async function keys(){
+ let pair=await access('keys')
+ if(!pair){
+ pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['encrypt','decrypt','unwrapKey'])
+ try{await access('keys',pair,true)}catch{}
+ pair=await access('keys')
+ if(!pair)throw Error('storage')
+ }
+ return pair
+}
+async function unpack(pack,pair,which){
+ const raw=pack.data,dv=new DataView(raw)
+ const aes=await crypto.subtle.unwrapKey('raw',raw.slice(0,256),pair.privateKey,{name:'RSA-OAEP'},{name:'AES-GCM'},false,['decrypt'])
+ let pos=256,result
+ for(const app of ['cove','daybloom']){
+  const iv=raw.slice(pos,pos+12),size=dv.getUint32(pos+12)
+  pos+=16
+  if(!which||which===app){
+   const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:enc.encode(app+pack.version)},aes,raw.slice(pos,pos+size))
+   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
+   result=await new Response(stream).text()
+   if(!result.startsWith('<!doctype html>'))throw Error('package')
+  }
+  pos+=size
+ }
+ return result
+}
+async function request(body,pair){
+ const pub=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('spki',pair.publicKey))))
+ const response=await fetch('https://manomaya-planners.brainypetunia.chatgpt.site/activate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,pub}),signal:AbortSignal.timeout(45000)})
+ if(!response.ok)throw Error(response.status===403?'invalid':response.status===409?'claimed':'network')
+ const pack={handle:response.headers.get('X-Activation'),version:response.headers.get('X-Release'),data:await response.arrayBuffer()}
+ await unpack(pack,pair)
+ await access('bundle',pack)
+ return pack
+}
+function show(id){for(const k of ['loading','choices','setup'])$(k).hidden=k!==id}
+function issue(e){
+ $('message').textContent=({invalid:'Invalid license key or purchase email. Check your Gumroad receipt.',claimed:'This key is already activated on another installation. Use your original app or contact the seller through your receipt.',storage:'Allow browser storage and reopen the app.'})[e.message]||'Activation could not finish. Check your connection and available storage, then retry in this same app.'
+}
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault()
+ $('message').textContent='';$('go').disabled=true;$('go').textContent='Checking your purchase…'
+ try{
+ const pair=await keys()
+ await navigator.storage?.persist?.().catch(()=>{})
+ await request({key:$('license').value.trim(),email:$('email').value.trim()},pair)
+ e.target.reset()
+ $('legacy').hidden=true
+ $('back').hidden=true
+ show('choices')
+ if(target)location.replace('/cove-daybloom/')
+ }catch(err){issue(err)}
+ finally{$('go').disabled=false;$('go').textContent='Activate both planners'}
+}
+async function start(){
+ if(!window.indexedDB||!crypto.subtle||!window.DecompressionStream){show('');$('message').textContent='Open this link in an up-to-date browser that supports local storage and offline apps.';return}
+ db=await new Promise((resolve,reject)=>{const r=indexedDB.open('manomaya.cove-daybloom.license',1);r.onupgradeneeded=()=>r.result.createObjectStore('storage');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
+ const pack=await access('bundle')
+ if(!pack){
+   if(target){
+    show('setup')
+    $('back').hidden=false
+    document.querySelector('#setup h1').textContent='Activate '+(target==='cove'?'Cove':'Daybloom')
+   }else{
+    document.querySelector('#choices p').textContent=installed?'One license unlocks both planners. Select either one to activate.':'One license unlocks both planners. Install first, then open the app icon to activate.'
+    $('offline').hidden=true
+    $('separate').hidden=true
+    if(!installed){document.getElementById('choices').append(document.getElementById('install'));if(ios||embedded)document.getElementById('choices').append(document.getElementById('installInfo'))}
+    show('choices')
+   }
+   $('legacy').hidden=false
+   return
+ }
+ const pair=await access('keys')
+ if(!pair)throw Error('storage')
+ if(!target){
+ await unpack(pack,pair,'cove')
+ show('choices')
+ if(navigator.onLine&&pack.version!==version)request({handle:pack.handle},pair).catch(()=>{})
+ return
+ }
+ const html=await unpack(pack,pair,target)
+ const scoped=html.replaceAll('location.assign("/")','location.assign("/cove-daybloom/")').replaceAll('"/sw.js"','"/cove-daybloom/sw.js"').replaceAll('"/icon-','"/cove-daybloom/icon-').replaceAll('"/manifest.webmanifest"','"/cove-daybloom/manifest.webmanifest"').replaceAll('"daybloom.v1"','"daybloom.licensed.v1"')
+ document.open();document.write(scoped);document.close()
+}
+start().catch(()=>{show('');$('message').textContent='The installed copy could not open. Do not clear your storage. Reopen the original app or contact the seller through your Gumroad receipt.';$('back').hidden=false})
+})()
+</script></body></html>

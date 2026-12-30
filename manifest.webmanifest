@@ -1,0 +1,22 @@
+{
+  "id": "/cove-daybloom/",
+  "start_url": "/cove-daybloom/",
+  "scope": "/cove-daybloom/",
+  "name": "Cove + Daybloom",
+  "short_name": "Planners",
+  "display": "standalone",
+  "theme_color": "#f8f8fe",
+  "background_color": "#f8f8fe",
+  "icons": [
+    {
+      "src": "/cove-daybloom/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/cove-daybloom/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
